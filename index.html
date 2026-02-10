@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Usage Dashboard | Clawdi Mansion</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 API Usage Dashboard</h1>
+            <p class="subtitle">Real-time token tracking across all providers</p>
+            <div class="theme-toggle">
+                <button id="refreshBtn">🔄 Refresh</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Cost (Today)</span>
+                    <span class="stat-value" id="totalCost">$0.00</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔢</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Tokens</span>
+                    <span class="stat-value" id="totalTokens">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <span class="stat-label">Active Providers</span>
+                    <span class="stat-value" id="activeProviders">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <span class="stat-label">Avg Cost/Million</span>
+                    <span class="stat-value" id="avgCost">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container wide">
+                <h2>📈 Daily Usage Trend</h2>
+                <canvas id="trendChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>🥧 Provider Breakdown</h2>
+                <canvas id="providerChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h2>📊 Tokens by Provider</h2>
+                <canvas id="tokensChart"></canvas>
+            </div>
+            <div class="chart-container wide">
+                <h2>💸 Cost Analysis</h2>
+                <canvas id="costChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-table-section">
+            <h2>📋 Provider Details</h2>
+            <table id="providerTable">
+                <thead>
+                    <tr>
+                        <th>Provider</th>
+                        <th>Status</th>
+                        <th>Tokens Used</th>
+                        <th>Cost</th>
+                        <th>Model</th>
+                    </tr>
+                </thead>
+                <tbody id="providerTableBody">
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>🏛️ Part of the Clawdi Mansion • Built with ❤️ for Carlo</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
